@@ -269,6 +269,33 @@ static int majorityElementDS6(const std::vector<int>& nums)
     return majority_element_recursive(nums, 0, std::ssize(nums) - 1);
 }
 
+//! @brief Boyer-Moore Voting Algorithm discussion solution
+//! @param[in] nums Vector of size N
+//! @return The majority element in nums
+static int majorityElementDS7(const std::vector<int>& nums)
+{
+    //! @details https://leetcode.com/problems/majority-element/editorial
+    //!
+    //!          Time complexity O(N) where N = nums.size(). The Boyer-Moore
+    //!          voting algorithm performs constant work exactly N times.
+    //!          Space complexity O(1).
+
+    int majority_element_count {};
+    int candidate_element {};
+
+    for (const int num : nums)
+    {
+        if (majority_element_count == 0)
+        {
+            candidate_element = num;
+        }
+
+        majority_element_count += (num == candidate_element) ? 1 : -1;
+    }
+
+    return candidate_element;
+}
+
 TEST(MajorityElementTest, SampleTest1)
 {
     const std::vector<int> nums {3, 2, 3};
@@ -280,6 +307,7 @@ TEST(MajorityElementTest, SampleTest1)
     EXPECT_EQ(3, majorityElementDS4(nums));
     EXPECT_EQ(3, majorityElementDS5(nums));
     EXPECT_EQ(3, majorityElementDS6(nums));
+    EXPECT_EQ(3, majorityElementDS7(nums));
 }
 
 TEST(MajorityElementTest, SampleTest2)
@@ -293,4 +321,5 @@ TEST(MajorityElementTest, SampleTest2)
     EXPECT_EQ(2, majorityElementDS4(nums));
     EXPECT_EQ(2, majorityElementDS5(nums));
     EXPECT_EQ(2, majorityElementDS6(nums));
+    EXPECT_EQ(2, majorityElementDS7(nums));
 }
