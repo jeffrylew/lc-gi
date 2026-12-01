@@ -78,3 +78,15 @@ static void findSecretWordDS1(const std::vector<std::string>& words,
         candidate_words.clear();
     }
 }
+
+//! @brief Guess the word Minimax discussion solution
+ //! @param[in]      words  Reference to a vector of unique six letter words
+ //! @param[in, out] master Reference to helper object Master
+ static void findSecretWordDS2(const std::vector<std::string>& words,
+                               Master&                         master)
+{
+    //! @details https://leetcode.com/problems/guess-the-word/solutions/133862
+    //!          /Random-Guess-and-Minimax-Guess-with-Comparison/
+
+    //! @todo
+}
