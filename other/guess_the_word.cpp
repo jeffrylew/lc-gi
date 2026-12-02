@@ -88,5 +88,34 @@ static void findSecretWordDS1(const std::vector<std::string>& words,
     //! @details https://leetcode.com/problems/guess-the-word/solutions/133862
     //!          /Random-Guess-and-Minimax-Guess-with-Comparison/
 
-    //! @todo
+    int num_matching_chars {};
+
+    for (int attempt = 0; attempt < 10 && num_matching_chars < 6; ++attempt)
+    {
+        std::unordered_map<std::string_view, int> word_counts;
+
+        for (std::string_view word1 : words)
+        {
+            for (std::string_view word2 : words)
+            {
+                if (get_num_matches(word1, word2) == 0)
+                {
+                    ++word_counts[word1];
+                }
+            }
+        }
+
+        std::pair<std::string_view, int> minimax {
+            std::string_view {words[0]}, 1000};
+
+        for (std::string_view word : words)
+        {
+            if (word_counts[word] <= minimax.second)
+            {
+                minimax = std::make_pair(word, word_counts[word]);
+            }
+        }
+
+        //! @todo
+    }
 }
