@@ -88,15 +88,16 @@ static void findSecretWordDS1(const std::vector<std::string>& words,
     //! @details https://leetcode.com/problems/guess-the-word/solutions/133862
     //!          /Random-Guess-and-Minimax-Guess-with-Comparison/
 
-    int num_matching_chars {};
+    auto word_list1 = words;
+    int  num_matching_chars {};
 
     for (int attempt = 0; attempt < 10 && num_matching_chars < 6; ++attempt)
     {
         std::unordered_map<std::string_view, int> word_counts;
 
-        for (std::string_view word1 : words)
+        for (std::string_view word1 : word_list1)
         {
-            for (std::string_view word2 : words)
+            for (std::string_view word2 : word_list1)
             {
                 if (get_num_matches(word1, word2) == 0)
                 {
@@ -106,9 +107,9 @@ static void findSecretWordDS1(const std::vector<std::string>& words,
         }
 
         std::pair<std::string_view, int> minimax {
-            std::string_view {words[0]}, 1000};
+            std::string_view {word_list1[0]}, 1000};
 
-        for (std::string_view word : words)
+        for (std::string_view word : word_list1)
         {
             if (word_counts[word] <= minimax.second)
             {
@@ -116,6 +117,17 @@ static void findSecretWordDS1(const std::vector<std::string>& words,
             }
         }
 
-        //! @todo
+        num_matching_chars = master.guess(std::string {minimax.first});
+
+        std::vector<std::string> word_list2;
+        for (const auto& word : word_list1)
+        {
+            if (get_num_matches(minimax.first, word) == num_matching_chars)
+            {
+                word_list2.push_back(word);
+            }
+        }
+
+        word_list1 = word_list2;
     }
 }
