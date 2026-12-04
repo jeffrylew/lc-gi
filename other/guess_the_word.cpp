@@ -87,6 +87,9 @@ static void findSecretWordDS1(const std::vector<std::string>& words,
 {
     //! @details https://leetcode.com/problems/guess-the-word/solutions/133862
     //!          /Random-Guess-and-Minimax-Guess-with-Comparison/
+    //!
+    //!          Time complexity O(N ^ 2) where N = words.size().
+    //!          Space complexity O(N).
 
     auto word_list1 = words;
     int  num_matching_chars {};
