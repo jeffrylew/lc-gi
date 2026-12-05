@@ -32,9 +32,9 @@ public:
     return num_matches;
 }
 
- //! @brief Guess the word discussion solution
- //! @param[in]      words  Reference to a vector of unique six letter words
- //! @param[in, out] master Reference to helper object Master
+//! @brief Guess the word discussion solution
+//! @param[in]      words  Reference to a vector of unique six letter words
+//! @param[in, out] master Reference to helper object Master
 static void findSecretWordDS1(const std::vector<std::string>& words,
                               Master&                         master)
 {
@@ -80,10 +80,10 @@ static void findSecretWordDS1(const std::vector<std::string>& words,
 }
 
 //! @brief Guess the word Minimax discussion solution
- //! @param[in]      words  Reference to a vector of unique six letter words
- //! @param[in, out] master Reference to helper object Master
- static void findSecretWordDS2(const std::vector<std::string>& words,
-                               Master&                         master)
+//! @param[in]      words  Reference to a vector of unique six letter words
+//! @param[in, out] master Reference to helper object Master
+static void findSecretWordDS2(const std::vector<std::string>& words,
+                              Master&                         master)
 {
     //! @details https://leetcode.com/problems/guess-the-word/solutions/133862
     //!          /Random-Guess-and-Minimax-Guess-with-Comparison/
@@ -132,5 +132,36 @@ static void findSecretWordDS1(const std::vector<std::string>& words,
         }
 
         word_list1 = word_list2;
+    }
+}
+
+//! @brief Count the occurrence of characters discussion solution
+//! @param[in]      words  Reference to a vector of unique six letter words
+//! @param[in, out] master Reference to helper object Master
+static void findSecretWordDS3(const std::vector<std::string>& words,
+                              Master&                         master)
+{
+    //! @details https://leetcode.com/problems/guess-the-word/solutions/133862
+    //!          /Random-Guess-and-Minimax-Guess-with-Comparison/
+
+    int num_matching_chars {};
+    int best_score {};
+
+    for (int attempt = 0; attempt < 10 && num_matching_chars < 6; ++attempt)
+    {
+        int word_counts[6][26] {};
+
+        for (const auto& word : words)
+        {
+            for (int guess_idx = 0; guess_idx < 6; ++guess_idx)
+            {
+                ++word_counts[guess_idx][word[guess_idx] - 'a'];
+            }
+        }
+
+        best_score = 0;
+        std::string_view word_guess {words[0]};
+
+        //! @todo
     }
 }
