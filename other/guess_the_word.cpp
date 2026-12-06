@@ -144,14 +144,15 @@ static void findSecretWordDS3(const std::vector<std::string>& words,
     //! @details https://leetcode.com/problems/guess-the-word/solutions/133862
     //!          /Random-Guess-and-Minimax-Guess-with-Comparison/
 
-    int num_matching_chars {};
-    int best_score {};
+    auto word_list1 = words;
+    int  num_matching_chars {};
+    int  best_score {};
 
     for (int attempt = 0; attempt < 10 && num_matching_chars < 6; ++attempt)
     {
         int word_counts[6][26] {};
 
-        for (const auto& word : words)
+        for (const auto& word : word_list1)
         {
             for (int guess_idx = 0; guess_idx < 6; ++guess_idx)
             {
@@ -162,6 +163,33 @@ static void findSecretWordDS3(const std::vector<std::string>& words,
         best_score = 0;
         std::string_view word_guess {words[0]};
 
-        //! @todo
+        for (const auto& word : word_list1)
+        {
+            int curr_score {};
+
+            for (int guess_idx = 0; guess_idx < 6; ++guess_idx)
+            {
+                curr_score += word_counts[guess_idx][word[guess_idx] - 'a'];
+            }
+
+            if (curr_score > best_score)
+            {
+                word_guess = word;
+                best_score = curr_score;
+            }
+        }
+
+        num_matching_chars = master.guess(std::string {word_guess});
+        std::vector<std::string word_list2;
+
+        for (const auto& word : word_list1)
+        {
+            if (get_num_matches(word_guess, word) == num_matching_chars)
+            {
+                word_list2.push_back(word);
+            }
+        }
+
+        word_list1 = word_list2;
     }
 }
