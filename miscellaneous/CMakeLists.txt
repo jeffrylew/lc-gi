@@ -42,6 +42,7 @@ set (
     "sum_of_digits_of_string_after_convert"
     "symmetric_tree"
     "three_consecutive_odds"
+    "valid_palindrome"
     "valid_parentheses"
     "water_bottles"
     "zigzag_conversion"
