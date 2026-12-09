@@ -15,35 +15,22 @@ static bool isPalindromeFA(std::string s)
     int        left_idx {};
     int        right_idx {num_chars - 1};
 
-    constexpr auto to_uc = [&s](char s_idx) -> unsigned char {
+    const auto to_uc = [&s](char s_idx) -> unsigned char {
         return static_cast<unsigned char>(s[s_idx]);
     };
 
     while (left_idx < right_idx)
     {
-        while (!std::isalphanum(to_uc(left_idx)) && left_idx < num_chars)
+        if (!std::isalnum(to_uc(left_idx)))
         {
             ++left_idx;
+            continue;
         }
 
-        while (!std::isalphanum(to_uc(right_idx)) && right_idx > -1)
+        if (!std::isalnum(to_uc(right_idx)))
         {
             --right_idx;
-        }
-
-        if (left_idx == num_chars && right_idx == -1)
-        {
-            return true;
-        }
-
-        if (left_idx > right_idx)
-        {
-            return false;
-        }
-
-        if (left_idx == right_idx)
-        {
-            return true;
+            continue;
         }
 
         if (std::tolower(to_uc(left_idx)) != std::tolower(to_uc(right_idx)))
