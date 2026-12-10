@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <cctype>
 #include <string>
 
@@ -45,17 +46,46 @@ static bool isPalindromeFA(std::string s)
     return std::tolower(to_uc(left_idx)) == std::tolower(to_uc(right_idx));
 }
 
+//! @brief Compare with reverse discussion solution
+//! @param[in] s String containing uppercase, lowercase, non-alphanumeric chars
+//! @return True if s is a palindrome, else false
+static bool isPalindromeDS1(std::string s)
+{
+    //! @details https://leetcode.com/problems/valid-palindrome/editorial/
+
+    std::string filtered_str;
+    std::string reversed_str;
+
+    for (const char ch : s)
+    {
+        const auto unsigned_ch = static_cast<unsigned char>(ch);
+
+        if (std::isalnum(unsigned_ch) != 0)
+        {
+            filtered_str += static_cast<char>(std::tolower(unsigned_ch));
+        }
+    }
+
+    reversed_str.resize(filtered_str.size());
+    std::ranges::reverse_copy(filtered_str, reversed_str.begin());
+
+    return filtered_str == reversed_str;
+}
+
 TEST(IsPalindromeTest, SampleTest1)
 {
-    EXPECT_TRUE(isPalidromeFA("A man, a plan, a canal: Panama"));
+    // EXPECT_TRUE(isPalidromeFA("A man, a plan, a canal: Panama"));
+    EXPECT_TRUE(isPalidromeDS1("A man, a plan, a canal: Panama"));
 }
 
 TEST(IsPalindromeTest, SampleTest2)
 {
-    EXPECT_FALSE(isPalindromeFA("race a car"));
+    // EXPECT_FALSE(isPalindromeFA("race a car"));
+    EXPECT_FALSE(isPalindromeDS1("race a car"));
 }
 
 TEST(IsPalindromeTest, SampleTest3)
 {
-    EXPECT_TRUE(isPalindromeFA(" "));
+    // EXPECT_TRUE(isPalindromeFA(" "));
+    EXPECT_TRUE(isPalindromeDS1(" "));
 }
