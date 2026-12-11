@@ -52,6 +52,12 @@ static bool isPalindromeFA(std::string s)
 static bool isPalindromeDS1(std::string s)
 {
     //! @details https://leetcode.com/problems/valid-palindrome/editorial/
+    //!
+    //!          Time complexity O(N) where N = s.size(). We iterate through the
+    //!          string to filter out non-alphanumeric chars, convert remaining
+    //!          chars to lower-case, construct the reversed string, and compare
+    //!          the two strings.
+    //!          Space complexity O(N) to store filtered and reversed strings.
 
     std::string filtered_str;
     std::string reversed_str;
