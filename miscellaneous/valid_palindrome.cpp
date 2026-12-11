@@ -78,6 +78,43 @@ static bool isPalindromeDS1(std::string s)
     return filtered_str == reversed_str;
 }
 
+//! @brief Compare with reverse discussion solution
+//! @param[in] s String containing uppercase, lowercase, non-alphanumeric chars
+//! @return True if s is a palindrome, else false
+static bool isPalindromeDS2(std::string s)
+{
+    //! @details https://leetcode.com/problems/valid-palindrome/editorial/
+
+    int  left_idx {};
+    auto right_idx = static_cast<int>(std::ssize(s)) - 1;
+
+    while (left_idx < right_idx)
+    {
+        while (left_idx < right_idx
+               && !std::isalnum(static_cast<unsigned char>(s[left_idx])))
+        {
+            ++left_idx;
+        }
+
+        while (left_idx < right_idx
+               && !std::isalnum(static_cast<unsigned char>(s[right_idx])))
+        {
+            --right_idx;
+        }
+
+        if (std::tolower(static_cast<unsigned char>(s[left_idx]))
+            != std::tolower(static_cast<unsigned char>(s[right_idx])))
+        {
+            return false;
+        }
+
+        ++left_idx;
+        --right_idx;
+    }
+
+    return true;
+}
+
 TEST(IsPalindromeTest, SampleTest1)
 {
     // EXPECT_TRUE(isPalidromeFA("A man, a plan, a canal: Panama"));
