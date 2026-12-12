@@ -124,16 +124,19 @@ TEST(IsPalindromeTest, SampleTest1)
 {
     // EXPECT_TRUE(isPalidromeFA("A man, a plan, a canal: Panama"));
     EXPECT_TRUE(isPalidromeDS1("A man, a plan, a canal: Panama"));
+    EXPECT_TRUE(isPalidromeDS2("A man, a plan, a canal: Panama"));
 }
 
 TEST(IsPalindromeTest, SampleTest2)
 {
     // EXPECT_FALSE(isPalindromeFA("race a car"));
     EXPECT_FALSE(isPalindromeDS1("race a car"));
+    EXPECT_FALSE(isPalindromeDS2("race a car"));
 }
 
 TEST(IsPalindromeTest, SampleTest3)
 {
     // EXPECT_TRUE(isPalindromeFA(" "));
     EXPECT_TRUE(isPalindromeDS1(" "));
+    EXPECT_TRUE(isPalindromeDS2(" "));
 }
