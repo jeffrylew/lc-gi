@@ -84,6 +84,11 @@ static bool isPalindromeDS1(std::string s)
 static bool isPalindromeDS2(std::string s)
 {
     //! @details https://leetcode.com/problems/valid-palindrome/editorial/
+    //!
+    //!          Time complexity O(N) where N = s.size(). We traverse over each
+    //!          character at-most once until the two pointers meet near the
+    //!          middle or when we break and return early.
+    //!          Space complexity O(1).
 
     int  left_idx {};
     auto right_idx = static_cast<int>(std::ssize(s)) - 1;
