@@ -32,18 +32,23 @@ static int countPrimesDS(int n)
         return 0;
     }
 
-    std::vector<bool> numbers(n, true);
+    std::vector<bool> prime_numbers(n, true);
 
-    for (int p = 2; p <= std::sqrt(n); ++p)
+    for (int potential_prime = 2;
+         potential_prime <= std::sqrt(n);
+         ++potential_prime)
     {
-        if (!numbers[p])
+        if (!prime_numbers[potential_prime])
         {
             continue;
         }
 
-        for (int idx = p * p; idx < n; idx += p)
+        //! potential_prime is a prime number here. Mark its multiples as not.
+        for (int prime_multiple = potential_prime * potential_prime;
+             prime_multiple < n;
+             prime_multiple += potential_prime)
         {
-            numbers[idx] = false;
+            prime_numbers[prime_multiple] = false;
         }
     }
 
@@ -51,7 +56,7 @@ static int countPrimesDS(int n)
 
     for (int num = 2; num < n; ++num)
     {
-        if (numbers[num])
+        if (prime_numbers[num])
         {
             ++number_of_primes;
         }
