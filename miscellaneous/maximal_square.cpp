@@ -1,0 +1,128 @@
+#include <gtest/gtest.h>
+
+#include <algorithm>
+#include <array>
+#include <queue>
+#include <utility>
+#include <vector>
+
+//! @brief First attempt to find largest square containing only 1's
+//! @param[in] matrix An m x n binary matrix filled with 0's and 1's
+//! @return The area of the largest square containing only 1's
+static int maximalSquareFA(const std::vector<std::vector<char>>& matrix)
+{
+    //! @details https://leetcode.com/problems/maximal-square/description
+
+    const auto num_rows = static_cast<int>(std::ssize(matrix));
+    const auto num_cols = static_cast<int>(std::ssize(matrix[0]));
+
+    constexpr auto is_one = [](char ch) { return ch == '1'; };
+
+    if (num_rows == 1 && num_cols == 1)
+    {
+        return is_one(matrix[0][0]) ? 1 : 0;
+    }
+
+    if (num_rows == 1)
+    {
+        return std::ranges::any_of(matrix[0], is_one) ? 1 : 0;
+    }
+
+    if (num_cols == 1)
+    {
+        return std::ranges::any_of(
+            matrix, is_one, [](const std::vector<char>& row) { return row[0]; })
+                ? 1 : 0;
+    }
+
+    auto mutable_matrix = matrix;
+
+    int max_ones {1};
+
+    int min_row {};
+    int max_row {};
+    int min_col {};
+    int max_col {};
+
+    const std::array<std::pair<int, int>, 8> neighbors {
+        {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}, {0, 1}, {1, 1}, {1, 0}, {1, -1}};
+
+    std::queue<std::pair<int, int>> coord_queue;
+
+    constexpr auto is_valid = [&](int row, int col) {
+        return row >= 0 && row < num_rows && col >= 0 && col < num_cols;
+    };
+
+    const auto calc_area_of_square = [&](int row, int col) {
+        int curr_ones {1};
+
+        coord_queue.emplace(row, col);
+
+        while (!coord_queue.empty())
+        {
+            const auto [curr_row, curr_col] = coord_queue.front();
+            coord_queue.pop();
+            mutable_matrix[curr_row][curr_col] = '0';
+
+            for (const auto& [drow, dcol] : neighbors)
+            {
+                const int next_row {curr_row + drow};
+                const int next_col {curr_col + dcol};
+
+                if (is_valid(next_row, next_col))
+                {
+                    //! @todo
+                }
+            }
+        }
+    };
+    
+    for (int row = 0; row < num_rows; ++row)
+    {
+        for (int col = 0; col < num_cols; ++col)
+        {
+            auto& curr_cell = mutable_matrix[row][col];
+            if (curr_cell == '0')
+            {
+                continue;
+            }
+
+
+        }
+    }
+}
+
+TEST(MaximalSquareTest, SampleTest1)
+{
+    /*
+     1 0 1 0 0
+     1 0 1 1 1
+     1 1 1 1 1
+     1 0 0 1 0
+     */
+    const std::vector<std::vector<char>> matrix {
+        {'1', '0', '1', '0', '0'},
+        {'1', '0', '1', '1', '1'},
+        {'1', '1', '1', '1', '1'},
+        {'1', '0', '0', '1', '0'}};
+
+    EXPECT_EQ(4, maximalSquareFA(matrix));
+}
+
+TEST(MaximalSquareTest, SampleTest2)
+{
+    /*
+     0 1
+     1 0
+     */
+    const std::vector<std::vector<char>> matrix {{'0', '1'}, {'1', '0'}};
+
+    EXPECT_EQ(1, maximalSquareFA(matrix));
+}
+
+TEST(MaximalSquareTest, SampleTest3)
+{
+    const std::vector<std::vector<char>> matrix {{'0'}};
+
+    EXPECT_EQ(0, maximalSquareFA(matrix));
+}
