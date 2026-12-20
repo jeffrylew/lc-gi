@@ -103,6 +103,72 @@ static int maximalSquareFA(const std::vector<std::vector<char>>& matrix)
     return max_ones;
 }
 
+//! @brief Brute force discussion solution
+//! @param[in] matrix An m x n binary matrix filled with 0's and 1's
+//! @return The area of the largest square containing only 1's
+static int maximalSquareDS1(const std::vector<std::vector<char>>& matrix)
+{
+    //! @details https://leetcode.com/problems/maximal-square/editorial
+
+    const auto num_rows = static_cast<int>(std::ssize(matrix));
+    const auto num_cols = static_cast<int>(std::ssize(matrix[0]));
+
+    int max_square_size {};
+
+    for (int row = 0; row < num_rows; ++row)
+    {
+        for (int col = 0; col < num_cols; ++col)
+        {
+            if (matrix[row][col] == '0')
+            {
+                continue;
+            }
+
+            int  curr_square_size {1};
+            bool all_elements_are_one {true};
+
+            while (curr_square_size + row < num_rows
+                   && curr_square_size + col < num_cols
+                   && all_elements_are_one)
+            {
+                for (int next_col = col;
+                     next_col <= curr_square_size + col;
+                     ++next_col)
+                {
+                    if (matrix[curr_square_size + row][next_col] == '0')
+                    {
+                        all_elements_are_one = false;
+                        break;
+                    }
+                }
+
+                for (int next_row = row;
+                     next_row <= curr_square_size + row;
+                     ++next_row)
+                {
+                    if (matrix[next_row][curr_square_size + col] == '0')
+                    {
+                        all_elements_are_one = false;
+                        break;
+                    }
+                }
+
+                if (all_elements_are_one)
+                {
+                    ++curr_square_size;
+                }
+            }
+
+            if (max_square_size < curr_square_size)
+            {
+                max_square_size = curr_square_size;
+            }
+        }
+    }
+
+    return max_square_size * max_square_size;
+}
+
 TEST(MaximalSquareTest, SampleTest1)
 {
     /*
@@ -118,6 +184,7 @@ TEST(MaximalSquareTest, SampleTest1)
         {'1', '0', '0', '1', '0'}};
 
     // EXPECT_EQ(4, maximalSquareFA(matrix));
+    EXPECT_EQ(4, maximalSquareDS1(matrix));
 }
 
 TEST(MaximalSquareTest, SampleTest2)
@@ -129,6 +196,7 @@ TEST(MaximalSquareTest, SampleTest2)
     const std::vector<std::vector<char>> matrix {{'0', '1'}, {'1', '0'}};
 
     EXPECT_EQ(1, maximalSquareFA(matrix));
+    EXPECT_EQ(1, maximalSquareDS1(matrix));
 }
 
 TEST(MaximalSquareTest, SampleTest3)
@@ -136,4 +204,5 @@ TEST(MaximalSquareTest, SampleTest3)
     const std::vector<std::vector<char>> matrix {{'0'}};
 
     EXPECT_EQ(0, maximalSquareFA(matrix));
+    EXPECT_EQ(0, maximalSquareDS1(matrix));
 }
