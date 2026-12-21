@@ -109,6 +109,11 @@ static int maximalSquareFA(const std::vector<std::vector<char>>& matrix)
 static int maximalSquareDS1(const std::vector<std::vector<char>>& matrix)
 {
     //! @details https://leetcode.com/problems/maximal-square/editorial
+    //!
+    //!          Time complexity O((R * C) ^ 2) where R = matrix.size() (number
+    //!          of rows) and C = matrix[0].size() (number of columns). In the
+    //!          worst case, we need to traverse the matrix for every '1'.
+    //!          Space complexity O(1).
 
     const auto num_rows = static_cast<int>(std::ssize(matrix));
     const auto num_cols = static_cast<int>(std::ssize(matrix[0]));
