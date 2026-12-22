@@ -184,12 +184,32 @@ static int maximalSquareDS2(const std::vector<std::vector<char>>& matrix)
     const auto num_rows = static_cast<int>(std::ssize(matrix));
     const auto num_cols = static_cast<int>(std::ssize(matrix[0]));
 
-    std::vector<std::vector<int>> max_square_side_length(
+    //! For convenience, add an extra column and row of zeros
+    std::vector<std::vector<int>> square_side_lengths(
         num_rows + 1, std::vector<int>(num_cols + 1, 0));
 
     int max_square_length {};
 
-    //! @todo
+    for (int row = 1; row <= num_rows; ++row)
+    {
+        for (int col = 1; col <= num_cols; ++col)
+        {
+            if (matrix[row - 1][col - 1] == '0')
+            {
+                continue;
+            }
+
+            square_side_lengths[row][col] =
+                std::min({square_side_lengths[row][col - 1],
+                          square_side_lengths[row - 1][col],
+                          square_side_lengths[row - 1][col - 1]}) + 1;
+
+            max_square_length =
+                std::max(max_square_length, square_side_lengths[row][col]);
+        }
+    }
+
+    return max_square_length * max_square_length;
 }
 
 TEST(MaximalSquareTest, SampleTest1)
