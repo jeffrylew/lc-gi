@@ -174,6 +174,24 @@ static int maximalSquareDS1(const std::vector<std::vector<char>>& matrix)
     return max_square_size * max_square_size;
 }
 
+//! @brief Dynamic programming discussion solution
+//! @param[in] matrix An m x n binary matrix filled with 0's and 1's
+//! @return The area of the largest square containing only 1's
+static int maximalSquareDS2(const std::vector<std::vector<char>>& matrix)
+{
+    //! @details https://leetcode.com/problems/maximal-square/editorial
+
+    const auto num_rows = static_cast<int>(std::ssize(matrix));
+    const auto num_cols = static_cast<int>(std::ssize(matrix[0]));
+
+    std::vector<std::vector<int>> max_square_side_length(
+        num_rows + 1, std::vector<int>(num_cols + 1, 0));
+
+    int max_square_length {};
+
+    //! @todo
+}
+
 TEST(MaximalSquareTest, SampleTest1)
 {
     /*
@@ -190,6 +208,7 @@ TEST(MaximalSquareTest, SampleTest1)
 
     // EXPECT_EQ(4, maximalSquareFA(matrix));
     EXPECT_EQ(4, maximalSquareDS1(matrix));
+    EXPECT_EQ(4, maximalSquareDS2(matrix));
 }
 
 TEST(MaximalSquareTest, SampleTest2)
@@ -202,6 +221,7 @@ TEST(MaximalSquareTest, SampleTest2)
 
     EXPECT_EQ(1, maximalSquareFA(matrix));
     EXPECT_EQ(1, maximalSquareDS1(matrix));
+    EXPECT_EQ(1, maximalSquareDS2(matrix));
 }
 
 TEST(MaximalSquareTest, SampleTest3)
@@ -210,4 +230,5 @@ TEST(MaximalSquareTest, SampleTest3)
 
     EXPECT_EQ(0, maximalSquareFA(matrix));
     EXPECT_EQ(0, maximalSquareDS1(matrix));
+    EXPECT_EQ(0, maximalSquareDS2(matrix));
 }
