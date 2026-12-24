@@ -216,6 +216,49 @@ static int maximalSquareDS2(const std::vector<std::vector<char>>& matrix)
     return max_square_length * max_square_length;
 }
 
+//! @brief Better dynamic programming discussion solution
+//! @param[in] matrix An m x n binary matrix filled with 0's and 1's
+//! @return The area of the largest square containing only 1's
+static int maximalSquareDS3(const std::vector<std::vector<char>>& matrix)
+{
+    //! @details https://leetcode.com/problems/maximal-square/editorial
+
+    const auto num_rows = static_cast<int>(std::ssize(matrix));
+    const auto num_cols = static_cast<int>(std::ssize(matrix[0]));
+
+    std::vector<int> square_side_lengths(num_cols + 1, 0);
+
+    int prev_square_length {};
+    int max_square_length {};
+
+    for (int row = 1; row <= num_rows; ++row)
+    {
+        for (int col = 1; col <= num_cols; ++col)
+        {
+            const int curr_square_length {square_side_lengths[col]};
+
+            if (matrix[row - 1][col - 1] == '1')
+            {
+                square_side_lengths[col] =
+                    std::min({square_side_lengths[col - 1],
+                              square_side_lengths[col],
+                              prev_square_length}) + 1;
+
+                max_square_length =
+                    std::max(max_square_length, square_side_lengths[col]);
+            }
+            else
+            {
+                square_side_lengths[col] = 0;
+            }
+
+            prev_square_length = curr_square_length;
+        }
+    }
+
+    return max_square_length * max_square_length;
+}
+
 TEST(MaximalSquareTest, SampleTest1)
 {
     /*
@@ -233,6 +276,7 @@ TEST(MaximalSquareTest, SampleTest1)
     // EXPECT_EQ(4, maximalSquareFA(matrix));
     EXPECT_EQ(4, maximalSquareDS1(matrix));
     EXPECT_EQ(4, maximalSquareDS2(matrix));
+    EXPECT_EQ(4, maximalSquareDS3(matrix));
 }
 
 TEST(MaximalSquareTest, SampleTest2)
@@ -246,6 +290,7 @@ TEST(MaximalSquareTest, SampleTest2)
     EXPECT_EQ(1, maximalSquareFA(matrix));
     EXPECT_EQ(1, maximalSquareDS1(matrix));
     EXPECT_EQ(1, maximalSquareDS2(matrix));
+    EXPECT_EQ(1, maximalSquareDS3(matrix));
 }
 
 TEST(MaximalSquareTest, SampleTest3)
@@ -255,4 +300,5 @@ TEST(MaximalSquareTest, SampleTest3)
     EXPECT_EQ(0, maximalSquareFA(matrix));
     EXPECT_EQ(0, maximalSquareDS1(matrix));
     EXPECT_EQ(0, maximalSquareDS2(matrix));
+    EXPECT_EQ(0, maximalSquareDS3(matrix));
 }
