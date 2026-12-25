@@ -222,6 +222,11 @@ static int maximalSquareDS2(const std::vector<std::vector<char>>& matrix)
 static int maximalSquareDS3(const std::vector<std::vector<char>>& matrix)
 {
     //! @details https://leetcode.com/problems/maximal-square/editorial
+    //!
+    //!          Time complexity O(R * C) where R = number of rows
+    //!          (matrix.size()) and C = number of columns (matrix[0].size()).
+    //!          Space complexity O(C) for the square_side_lengths vector that
+    //!          stores elements in a row.
 
     const auto num_rows = static_cast<int>(std::ssize(matrix));
     const auto num_cols = static_cast<int>(std::ssize(matrix[0]));
