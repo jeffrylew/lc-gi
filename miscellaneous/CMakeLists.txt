@@ -23,6 +23,7 @@ set (
     "maximum_depth_of_binary_tree"
     "maximum_depth_of_n_ary_tree"
     "merge_nodes_in_between_zeros"
+    "merge_sorted_array"
     "minimum_deletions_to_make_string_balanced"
     "minimum_difference_between_largest_and_smallest_value_in_three_moves"
     "minimum_operations_to_make_array_values_equal_to_k"
