@@ -1,0 +1,56 @@
+#include <gtest/gtest.h>
+
+#include <vector>
+
+//! @brief First attempt to merge nums1 and nums2 in non-decreasing order
+//! @param[in, out] nums1 The input and eventual output vector of m + m elements
+//! @param[in]      m     The number of elements in nums1
+//! @param[in]      nums2 Reference to an input vector of non-decreasing ints
+//! @param[in]      n     The number of elements in nums2
+static void mergeFA(std::vector<int>& nums1,
+                    int               m,
+                    std::vector<int>& nums2,
+                    int               n)
+{
+    //! @details https://leetcode.com/problems/merge-sorted-array/description/
+}
+
+TEST(MergeTest, SampleTest1)
+{
+    constexpr int    m {3};
+    constexpr int    n {3};
+    std::vector<int> nums1_FA {1, 2, 3, 0, 0, 0};
+    std::vector<int> nums2_FA {2, 5, 6};
+
+    //! These elements are from nums1_FA:  \/ \/    \/
+    const std::vector<int> expected_output {1, 2, 2, 3, 5, 6};
+
+    mergeFA(nums1_FA, m, nums2_FA, n);
+    EXPECT_EQ(expected_output, nums1_FA);
+}
+
+TEST(MergeTest, SampleTest2)
+{
+    constexpr int    m {1};
+    constexpr int    n {0};
+    std::vector<int> nums1_FA {1};
+    std::vector<int> nums2_FA {};
+
+    const std::vector<int> expected_output {1};
+
+    mergeFA(nums1_FA, m, nums2_FA, n);
+    EXPECT_EQ(expected_output, nums1_FA);
+}
+
+TEST(MergeTest, SampleTest3)
+{
+    constexpr int    m {0};
+    constexpr int    n {1};
+    std::vector<int> nums1_FA {0};
+    std::vector<int> nums2_FA {1};
+
+    const std::vector<int> expected_output {1};
+
+    mergeFA(nums1_FA, m, nums2_FA, n);
+    EXPECT_EQ(expected_output, nums1_FA);
+}
