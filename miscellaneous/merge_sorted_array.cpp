@@ -13,6 +13,56 @@ static void mergeFA(std::vector<int>& nums1,
                     int               n)
 {
     //! @details https://leetcode.com/problems/merge-sorted-array/description/
+
+    if (n == 0)
+    {
+        return;
+    }
+
+    const auto nums1_size = static_cast<int>(std::ssize(nums1));
+    int        merge_idx {nums1_size - 1};
+
+    int idx1 {m - 1};
+    int idx2 {n - 1};
+
+    while (idx1 >= 0 && idx2 >= 0 && merge_idx >= 0)
+    {
+        if (nums1[idx1] < nums2[idx2])
+        {
+            nums1[merge_idx] = nums2[idx2];
+            --idx2;
+        }
+        else if (nums1[idx1] > nums2[idx2])
+        {
+            nums1[merge_idx] = nums1[idx1];
+            --idx1;
+        }
+        else
+        {
+            nums1[merge_idx] = nums2[idx2];
+            --merge_idx;
+            --idx2;
+
+            nums1[merge_idx] = nums1[idx1];
+            --idx1;
+        }
+
+        --merge_idx;
+    }
+
+    while (idx1 >= 0 && merge_idx >= 0)
+    {
+        nums1[merge_idx] = nums1[idx1];
+        --merge_idx;
+        --idx1;
+    }
+
+    while (idx2 >= 0 && merge_idx >= 0)
+    {
+        nums1[merge_idx] = nums2[idx2];
+        --merge_idx;
+        --idx2;
+    }
 }
 
 TEST(MergeTest, SampleTest1)
