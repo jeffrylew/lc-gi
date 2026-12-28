@@ -13,6 +13,9 @@ static void mergeFA(std::vector<int>& nums1,
                     int               n)
 {
     //! @details https://leetcode.com/problems/merge-sorted-array/description/
+    //!
+    //!          Time complexity O(m + n) to loop through nums1 and nums2.
+    //!          Space complexity O(1) for reusing input nums1.
 
     if (n == 0)
     {
