@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <vector>
 
 //! @brief First attempt to merge nums1 and nums2 in non-decreasing order
@@ -68,6 +69,26 @@ static void mergeFA(std::vector<int>& nums1,
     }
 }
 
+//! @brief Merge and sort discussion solution
+//! @param[in, out] nums1 The input and eventual output vector of m + m elements
+//! @param[in]      m     The number of elements in nums1
+//! @param[in]      nums2 Reference to an input vector of non-decreasing ints
+//! @param[in]      n     The number of elements in nums2
+static void mergeDS1(std::vector<int>& nums1,
+                     int               m,
+                     std::vector<int>& nums2,
+                     int               n)
+{
+    //! @details https://leetcode.com/problems/merge-sorted-array/editorial/
+
+    for (int idx2 = 0; idx2 < n; ++idx2)
+    {
+        nums1[m + idx2] = nums2[idx2];
+    }
+
+    std::ranges::sort(nums1);
+}
+
 TEST(MergeTest, SampleTest1)
 {
     constexpr int    m {3};
@@ -80,6 +101,11 @@ TEST(MergeTest, SampleTest1)
 
     mergeFA(nums1_FA, m, nums2_FA, n);
     EXPECT_EQ(expected_output, nums1_FA);
+
+    std::vector<int> nums1_DS1 {1, 2, 3, 0, 0, 0};
+    std::vector<int> nums2_DS1 {2, 5, 6};
+    mergeDS1(nums1_DS1, m, nums2_DS1, n);
+    EXPECT_EQ(expected_output, nums1_DS1);
 }
 
 TEST(MergeTest, SampleTest2)
@@ -93,6 +119,11 @@ TEST(MergeTest, SampleTest2)
 
     mergeFA(nums1_FA, m, nums2_FA, n);
     EXPECT_EQ(expected_output, nums1_FA);
+
+    std::vector<int> nums1_DS1 {1};
+    std::vector<int> nums2_DS1 {};
+    mergeDS1(nums1_DS1, m, nums2_DS1, n);
+    EXPECT_EQ(expected_output, nums1_DS1);
 }
 
 TEST(MergeTest, SampleTest3)
@@ -106,4 +137,9 @@ TEST(MergeTest, SampleTest3)
 
     mergeFA(nums1_FA, m, nums2_FA, n);
     EXPECT_EQ(expected_output, nums1_FA);
+
+    std::vector<int> nums1_DS1 {0};
+    std::vector<int> nums2_DS1 {1};
+    mergeDS1(nums1_DS1, m, nums2_DS1, n);
+    EXPECT_EQ(expected_output, nums1_DS1);
 }
