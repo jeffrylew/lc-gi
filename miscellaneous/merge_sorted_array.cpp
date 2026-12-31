@@ -80,6 +80,10 @@ static void mergeDS1(std::vector<int>& nums1,
                      int               n)
 {
     //! @details https://leetcode.com/problems/merge-sorted-array/editorial/
+    //!
+    //!          Time complexity O((m + n) * log(m + n)) for sorting a vector of
+    //!          size m + n.
+    //!          Space complexity O(n).
 
     for (int idx2 = 0; idx2 < n; ++idx2)
     {
