@@ -104,6 +104,9 @@ static void mergeDS1(std::vector<int>& nums1,
                      int               n)
 {
     //! @details https://leetcode.com/problems/merge-sorted-array/editorial/
+    //!
+    //!          Time complexity O(m + n).
+    //!          Space complexity O(m) for the nums1_copy vector.
 
     std::vector<int> nums1_copy(nums1.begin(), nums1.begin() + m);
 
